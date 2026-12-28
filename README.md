@@ -290,7 +290,9 @@ Save states are your friend.
 
 ## Questions
 
-**Does it come with games?** No, and please don't ask for them here. If you own the cartridge, you can copy it to your computer with a cartridge reader such as the [GBxCart RW](https://www.gbxcart.com). There's a [comparison of readers here](https://gameboy.github.io/wiki/cartreaders).
+**Does it come with games?** No, and please don't ask for them [here](https://github.com/mehransab101/GBC_ROMS).
+
+There's a [comparison of readers here](https://gameboy.github.io/wiki/cartreaders).
 
 **Is it really playing, or just cheating?** Both. It has to win the last battle on screen, but how it gets there is up to your prompt. Tell it to play a no-hacks run and it can.
 
