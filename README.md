@@ -2,15 +2,16 @@
 
 Maria is an agent built on [Claude Code](https://code.claude.com/docs). She plays a Pokémon game in the mGBA emulator, rewrites its memory and its ROM live, talks out loud about what she's doing, and listens to you through your microphone. To her, you're a voice from the sky. Her goal is to become Champion by any means necessary.
 
-She has done it in Red, Blue, Gold and Crystal.
+She has done it in Red, Blue, Gold and Crystal. **[Read the full story on my blog](https://blog.lassiter.eu/ai-god-mode-pokemon-maria/)**, from her first stolen Pokémon to the day she set a mountain on fire.
 
-![Seventeen original costumes Maria can wear in the game](docs/costumes.png)
+![The same character standing in six strips of Pokémon Crystal, each in a different color theme](docs/images/banner.png)
 
-> **You need two things of your own.** A ROM, because this project contains no games, game art or save files. And a prompt, because this is Maria's toolkit, not her personality. [Write your own `CLAUDE.md`](#write-your-agents-prompt) and make the agent yours.
+> **You need two things of your own.** A ROM, because this project contains no games or save files. And a prompt, because this is Maria's toolkit, not her personality. [Write your own `CLAUDE.md`](#write-your-agents-prompt) and make the agent yours.
 
 ## Contents
 
 - [What it can do](#what-it-can-do)
+- [See it in action](#see-it-in-action)
 - [How it works](#how-it-works)
 - [Supported games](#supported-games)
 - [What you need](#what-you-need)
@@ -41,6 +42,19 @@ She has done it in Red, Blue, Gold and Crystal.
 | **Talk and listen** | speak every decision, hear you hands-free, wait for you to finish your sentence |
 | **Remember** | keep notes per game and a career playbook, so each win feeds the next game |
 | **Look things up** | search the web and find memory addresses by name |
+
+## See it in action
+
+These are screenshots from Maria's own runs. She improvised some of it, like the meltdown and the credits, so not everything here is a ready-made script in `lib/`.
+
+| | |
+|---|---|
+| ![Maria in a Team Rocket uniform next to a walking mushroom, then a townsperson in the same uniform](docs/images/team-rocket.png) | ![The message Gotcha, EGG was caught, then a glitch Pokémon named NULL in battle](docs/images/glitch-pokemon.png) |
+| **New costumes for everyone.** She joined Team Rocket, turned a citizen into a mushroom, then put the whole town in uniform. | **Pokémon that don't exist.** She caught a wild Egg, then a glitch from an empty slot in the game's list. |
+| ![A screen of scrambled tiles, then end credits reading Producer, The Voice](docs/images/meltdown.png) | ![Trainer cards showing play times of 2:26 in Red and 3:25 in Blue](docs/images/hall-of-fame.png) |
+| **Reality meltdown.** Random tiles, colors and music, and end credits that give you every job. | **Champion, twice.** Red by any means necessary. Blue with real fights. |
+
+There are more pictures, and her best lines, in [the blog post](https://blog.lassiter.eu/ai-god-mode-pokemon-maria/).
 
 ## How it works
 
@@ -219,9 +233,12 @@ Every function is listed in [docs/COMMANDS.md](docs/COMMANDS.md).
 ## Costumes, portraits and world effects
 
 **Costumes** (Red to Crystal). They show after the next door.
+
+![Seventeen original costumes, including a robot, a ghost, a pumpkin and a toaster](docs/costumes.png)
+
 ```lua
 use("looks")
-costume("robot")            -- one of the drawings in the picture at the top
+costume("robot")            -- one of the drawings above
 costume("rocket")           -- or borrow a character's body from your own ROM
 recast("oak", "pumpkin")    -- change someone else
 ```
@@ -234,6 +251,10 @@ In FireRed and LeafGreen, use `become(49)` to wear a character, or put a PNG in 
 use("world")
 theme("fire")       -- theme() stops it
 ```
+
+| Mount Silver on fire | Four more themes |
+|---|---|
+| ![Mount Silver in Pokémon Crystal in black, red and orange](docs/images/on-fire.png) | ![Four towns in Pokémon Crystal in blue, green, pink and gold](docs/images/themes.png) |
 
 | Games | Themes |
 |---|---|
@@ -278,7 +299,7 @@ Strategies carry over, addresses don't. [The table in the guide](docs/HOW-IT-WOR
 - **It's fenced in.** `init` writes a permission file that lets the agent run `gm.py`, edit its own notes, scripts and sprites, and use the web. Everything else is refused.
 - **Game scripts are sandboxed.** Lua that the agent writes can touch the emulator, but not your files.
 - **Your voice is turned into text on your computer.** The text is saved in `voice/` and shown to Claude, so don't say anything near the microphone that you want kept private.
-- **Private files stay out of git.** ROMs, saves, notes, voice logs, screenshots and your prompt are in `.gitignore`. Push with git. Dragging the folder onto GitHub's website skips that list.
+- **Private files stay out of git.** ROMs, saves, notes, voice logs, your agent's screenshots and your prompt are in `.gitignore`. Push with git. Dragging the folder onto GitHub's website skips that list.
 
 ## What has been tested
 
@@ -311,6 +332,7 @@ There's a [comparison of readers here](https://gameboy.github.io/wiki/cartreader
 | `lib/` | ready-made hacks, listed in [lib/README.md](lib/README.md) |
 | `docs/COMMANDS.md` | every command and function |
 | `docs/HOW-IT-WORKS.md` | the hacking explained, with addresses |
+| `docs/images/` | the pictures in this README |
 | `CLAUDE.md` | your agent's prompt, which you write |
 | `rom/` `notes/` `states/` `shots/` `voice/` `sprites/` | made on your computer, never uploaded |
 
@@ -320,7 +342,7 @@ Bug reports, fixes and new `lib/` scripts are welcome. Please:
 
 - say which game and which mGBA version you used
 - test on a save state first, and say what you tested
-- don't include ROMs, saves, game graphics, game text or music
+- don't include ROMs, saves, ripped sprites, game text or music
 - draw your own costumes rather than copying existing characters
 
 Scripts named `lib/my_*.lua` stay private to you, so rename a script before you share it.
@@ -341,4 +363,4 @@ This is a summary. The LICENSE file is what counts. For anything commercial, ask
 - The emulator is [mGBA](https://mgba.io).
 - Speech recognition is [faster-whisper](https://github.com/SYSTRAN/faster-whisper).
 
-This is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or Anthropic. Pokémon and the names of the games are their owners' trademarks.
+This is an unofficial fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or Anthropic. Pokémon and the names of the games are their owners' trademarks. The game graphics in the screenshots belong to Nintendo, Creatures and GAME FREAK, and the license above doesn't cover them.
