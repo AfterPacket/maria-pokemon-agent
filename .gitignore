@@ -1,0 +1,44 @@
+# games, saves and anything made from them
+*.gb
+*.gbc
+*.gba
+*.sgb
+*.sav
+*.srm
+*.ss
+*.ss[0-9]
+*.ips
+*.bps
+*.ups
+*.zip
+*.7z
+rom/
+states/
+shots/
+sprites/
+
+# the agent prompt
+CLAUDE.md
+CLAUDE.local.md
+
+# what the agent wrote about its games, and what it heard you say
+notes/
+voice/
+bridge/
+
+# your own scripts and costumes
+lib/my_*.lua
+lib/skin_*.lua
+
+# downloads, local settings, secrets
+cache/
+.claude/
+.env*
+*.log
+*.pem
+*.key
+__pycache__/
+.venv/
+Thumbs.db
+desktop.ini
+.DS_Store

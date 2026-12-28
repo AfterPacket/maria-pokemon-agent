@@ -1,0 +1,51 @@
+if not ROM() or ROM().gen ~= 2 or ROM().crystal then error("this script is for Gold and Silver", 0) end
+-- Chaos engine for Gold/Silver: random costumes, random wild Pokemon, random trainer teams.
+-- use("chaos"); chaos_sprites(n)  -> dress n random NPC sprite sheets in random costumes (ROM, shows on next map load)
+--               chaos_team()       -> call right as a trainer battle starts: every enemy Pokemon becomes a random species
+use("gold"); use("looks")
+-- bank:addr of NPC SpriteGFX (player Chris excluded), sorted; size = gap to next label
+local L = {
+ {0x30,0x4300},{0x30,0x43c0},{0x30,0x4540},{0x30,0x46c0},{0x30,0x4840},{0x30,0x49c0},{0x30,0x4b40},{0x30,0x4cc0},{0x30,0x4e40},
+ {0x30,0x4fc0},{0x30,0x5140},{0x30,0x52c0},{0x30,0x5440},{0x30,0x55c0},{0x30,0x5740},{0x30,0x5800},{0x30,0x5980},{0x30,0x5b00},
+ {0x30,0x5c80},{0x30,0x5e00},{0x30,0x5f80},{0x30,0x6100},{0x30,0x6280},{0x30,0x6400},{0x30,0x6580},{0x30,0x6640},{0x30,0x67c0},
+ {0x30,0x6940},{0x30,0x6ac0},{0x30,0x6c40},{0x30,0x6dc0},{0x30,0x6f40},{0x30,0x70c0},{0x30,0x7240},{0x30,0x73c0},{0x30,0x7540},
+ {0x30,0x76c0},{0x30,0x7840},{0x30,0x79c0},{0x30,0x7b40},{0x30,0x7cc0},{0x30,0x7e40},
+ {0x31,0x4000},{0x31,0x4180},{0x31,0x4600},{0x31,0x4780},{0x31,0x4b00},{0x31,0x4c80},{0x31,0x4e00},{0x31,0x5040},{0x31,0x51c0},
+ {0x31,0x5340},{0x31,0x54c0},{0x31,0x5640},{0x31,0x57c0},{0x31,0x5940},{0x31,0x5ac0},{0x31,0x5c40},{0x31,0x5dc0},{0x31,0x5f40},
+ {0x31,0x60c0},{0x31,0x6280},{0x31,0x6480},{0x31,0x6600},{0x31,0x6780},{0x31,0x6900},{0x31,0x6a80},{0x31,0x6c00},{0x31,0x6d80},
+ {0x31,0x6f00},
+}
+local NEXT = {[0x7e40]=0x8000}
+CHAOS_LOOKS = {"plant","devil","mushroom","robot","tv","hacker","duck","bee","milk","pumpkin","toaster","ghost"}
+CHAOS_SKIP = {} -- ROM offsets of characters to leave alone: CHAOS_SKIP[0xC0540] = true keeps Oak
+function chaos_sprites(n)
+  local done = {}
+  for k = 1, (n or #L) do
+    local i = n and math.random(#L) or k; local e = L[i]
+    local off = e[1] * 0x4000 + e[2] - 0x4000
+    local nxt = (L[i + 1] and L[i + 1][1] == e[1]) and L[i + 1][2] or 0x8000
+    local frames = (nxt - e[2] >= 0x180) and 6 or 3
+    if not CHAOS_SKIP[off] and not done[off] then
+      done[off] = true; dress(CHAOS_LOOKS[math.random(#CHAOS_LOOKS)], off, frames)
+    end
+  end
+end
+function chaos_seed() math.randomseed(r8(0xFF04) * 65536 + r8(0xDA02) * 256 + r8(0xFF05) + r8(0xD1EB)) end
+-- every wild slot in Johto + Kanto grass/water tables -> random species (levels kept). ROM bank 0x0A.
+function chaos_wild()
+  local function off(a) return 0x0A * 0x4000 + a - 0x4000 end
+  local n = 0
+  local function grass(start, count) for e = 0, count - 1 do local b = off(start) + e * 47
+    for k = 0, 20 do rom8(b + 5 + k * 2 + 1, math.random(1, 251)); n = n + 1 end end end
+  local function water(start, count) for e = 0, count - 1 do local b = off(start) + e * 9
+    for k = 0, 2 do rom8(b + 3 + k * 2 + 1, math.random(1, 251)); n = n + 1 end end end
+  grass(0x6b35, 61); water(0x7669, 38)
+  grass(0x77c0, math.floor((0x7d43 - 0x77c0) / 47)); water(0x7d43, math.floor((0x7e1c - 0x7d43) / 9))
+  return n
+end
+function chaos_team()
+  local c = r8(0xDD55); if c < 1 or c > 6 then return end
+  local s = ""
+  for i = 0, c - 1 do local sp = math.random(1, 251); w8(0xDD56 + i, sp); w8(0xDD5D + i * 48, sp); s = s .. sp .. " " end
+  w8(0xD0EF, r8(0xDD56)); print("chaos team", s)
+end
