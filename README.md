@@ -2,7 +2,7 @@
 
 Maria is an agent built on [Claude Code](https://code.claude.com/docs). She plays a Pokémon game in the mGBA emulator, rewrites its memory and its ROM live, talks out loud about what she's doing, and listens to you through your microphone. To her, you're a voice from the sky. Her goal is to become Champion by any means necessary.
 
-She has done it in Red, Blue, Gold and Crystal. **[Read the full story on my blog](https://blog.lassiter.eu/ai-god-mode-pokemon-maria/)**, from her first stolen Pokémon to the day she set a mountain on fire.
+She has done it in Red, Blue, Gold and Crystal. **[Read the full story on my blog](https://blog.lassiter.eu/i-gave-an-ai-god-mode-in-pokemon-she-became-champion-five-times/)**, from her first stolen Pokémon to the day she set a mountain on fire.
 
 ![The same character standing in six strips of Pokémon Crystal, each in a different color theme](docs/images/banner.png)
 
@@ -54,7 +54,7 @@ These are screenshots from Maria's own runs. She improvised some of it, like the
 | ![A screen of scrambled tiles, then end credits reading Producer, The Voice](docs/images/meltdown.png) | ![Trainer cards showing play times of 2:26 in Red and 3:25 in Blue](docs/images/hall-of-fame.png) |
 | **Reality meltdown.** Random tiles, colors and music, and end credits that give you every job. | **Champion, twice.** Red by any means necessary. Blue with real fights. |
 
-There are more pictures, and her best lines, in [the blog post](https://blog.lassiter.eu/ai-god-mode-pokemon-maria/).
+There are more pictures, and her best lines, in [the blog post](https://blog.lassiter.eu/i-gave-an-ai-god-mode-in-pokemon-she-became-champion-five-times/).
 
 ## How it works
 
