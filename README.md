@@ -17,7 +17,7 @@ She has done it in Red, Blue, Gold and Crystal. **[Read the full story on my blo
 - [What you need](#what-you-need)
 - [Setup](#setup)
 - [Write your agent's prompt](#write-your-agents-prompt)
-- [Talking to it](#talking-to-it)
+- [Voice: talk to it, and hear it talk back](#voice-talk-to-it-and-hear-it-talk-back)
 - [Try these hacks](#try-these-hacks)
 - [Costumes, portraits and world effects](#costumes-portraits-and-world-effects)
 - [Memory that carries over](#memory-that-carries-over)
@@ -39,7 +39,7 @@ She has done it in Red, Blue, Gold and Crystal. **[Read the full story on my blo
 | **Get past anything** | walk through walls, delete characters who block the way, make any door lead anywhere |
 | **Change the world** | set it on fire, change the weather, shuffle the music, rewrite what people say, randomise wild Pokémon |
 | **Dress up** | change its own sprite and anyone else's, swap battle portraits, fight as its own Pokémon |
-| **Talk and listen** | speak every decision, hear you hands-free, wait for you to finish your sentence |
+| **[Talk and listen](#voice-talk-to-it-and-hear-it-talk-back)** | speak every decision, hear you hands-free, wait for you to finish your sentence |
 | **Remember** | keep notes per game and a career playbook, so each win feeds the next game |
 | **Look things up** | search the web and find memory addresses by name |
 
@@ -129,7 +129,35 @@ python gm.py rom
 - `init` makes the folders and the permission file.
 - `rom` identifies your game and makes the copy you'll play. With several games in the folder, add part of the name: `python gm.py rom crystal`.
 
-### 4. Play
+### 4. Set up your microphone
+
+Skip this if you only want to hear your agent and don't want to talk to it.
+
+1. **Let Windows share your microphone.** Open **Settings > Privacy & security > Microphone**. Turn on **Microphone access** and **Let desktop apps access your microphone**.
+2. **Pick your microphone.** Open **Settings > System > Sound** and choose it under **Input**.
+3. **Start the voice window:**
+   ```powershell
+   python gm.py voice
+   ```
+   The first run downloads the speech model, so give it a minute. It's ready when it says `listening`.
+4. **Say something, then pause for a second.** What it heard shows up like this:
+   ```
+   YOU: hello, can you hear me
+   ```
+
+**No `YOU:` line?** Close the window with Ctrl+C and list your microphones:
+```powershell
+python -m sounddevice
+```
+The one marked `>` is your default, which is what it uses. To use a different one, start the voice window with its number. If your microphone is listed more than once, pick the line that says `MME`.
+```powershell
+python gm.py voice --device 2
+```
+If it sees the right microphone but still misses you, make it more sensitive with `--sens 2`.
+
+**When it works, leave that window open** and run the next step in a new PowerShell window. `play` uses the voice window you already have, with your settings. If none is open, it starts one with your default microphone.
+
+### 5. Play
 
 ```powershell
 python gm.py play
@@ -141,7 +169,7 @@ This opens the game, then waits for the one step that can't be automated. In mGB
 2. In that window, choose **File > Load script**.
 3. Pick `god.lua`.
 
-The terminal says `connected!`, a voice window opens, and Claude Code starts. The first run downloads the speech model, so give it a minute. After that, `python gm.py play` is all you need.
+The terminal says `connected!`, a voice window opens if you don't have one yet, and Claude Code starts. After this first time, `python gm.py play` is all you need.
 
 ## Write your agent's prompt
 
@@ -173,23 +201,52 @@ Run `python gm.py state`, read your notes, say hello out loud, and start playing
 
 What makes the biggest difference: a strong personality, a clear goal, and a rule that it explains its choices out loud.
 
-## Talking to it
+## Voice: talk to it, and hear it talk back
 
-Just speak. The voice window turns your speech into text on your own computer, and your agent sees it with its next move. It pauses the microphone while it talks, so it doesn't hear itself.
+Your agent speaks every decision through your speakers, and you can answer out loud. There's no button to hold. If you haven't set up a microphone yet, [start here](#4-set-up-your-microphone). In its world you're **the Voice**: a voice from the sky that only it can hear. What it makes of you, whether that's a god, a sidekick or a nuisance, is up to your prompt.
 
-No microphone? Type in the Claude Code window instead, or run `python gm.py play --no-voice`.
+**How a conversation goes**
 
-To change the voice, close the voice window and start it yourself:
+1. `python gm.py play` opens a voice window. Wait until it says `listening`.
+2. Your agent says what it's doing. Each line shows up as `AI:` in that window.
+3. You talk, then pause for about a second. What it heard shows up as `YOU:`.
+4. Your agent reads it with its next move, on a line starting `[THE VOICE]`, and answers out loud.
+
+Say "make it rain", "name it Toaster" or "steal that one", or just comment on the action. It waits for you to finish your sentence, and it stops listening while it talks so it doesn't hear itself. Wear headphones, or it will hear the game too.
+
+**Good to know**
+
+- Your speech is turned into text on your own computer. The text, not the recording, is shown to Claude.
+- It understands English only.
+- On Windows it uses the voices built into Windows. macOS uses `say` and Linux uses `espeak-ng`.
+
+**Test it without the game.** Leave the voice window open and run this in the project folder:
+```powershell
+Add-Content voice\say.log "Hello, can you hear me?"
+```
+You should hear it. Then say something and look for a `YOU:` line.
+
+**Change how it sounds or listens.** Close the voice window and start it yourself, with any of the options below. Do this before `play`, and `play` will use that window:
+```powershell
+python gm.py voice --voice David --rate 4
+```
 
 | Option | What it does |
 |---|---|
-| `python gm.py voice --voice David` | pick another installed Windows voice (the default is Zira) |
-| `--rate 4` | talk faster; 0 is normal speed |
-| `--sens 5` | ignore more background noise; lower it if it misses you |
+| `--voice David` | use another Windows voice (the default is Zira) |
+| `--rate 4` | talk faster, on Windows. The default is 2, and 0 is normal speed |
+| `--sens 5` | ignore more background noise. The default is 3. Lower it if it misses you |
 | `--device 2` | use another microphone |
-| `--model small.en` | better hearing, slower |
+| `--model small.en` | better hearing, but slower |
 | `--no-mic` | speaker only |
 | `--barge` | keep listening while it talks (headphones only) |
+
+To see which Windows voices you have:
+```powershell
+(New-Object -ComObject SAPI.SpVoice).GetVoices() | ForEach-Object { $_.GetDescription() }
+```
+
+**No microphone?** Type in the Claude Code window instead. To turn the voice off completely, run `python gm.py play --no-voice`.
 
 ## Try these hacks
 
@@ -289,7 +346,9 @@ Strategies carry over, addresses don't. [The table in the guide](docs/HOW-IT-WOR
 | A Lua script fails only when typed inline | PowerShell removes the double quotes. Put it in a file and use `-f`. |
 | `still running after 60s` | Split the script up, or add `--timeout 110`. |
 | `this script is for ...` | That `lib/` script belongs to another game. See [lib/README.md](lib/README.md). |
-| It can't hear you | Watch the voice window for `YOU:` lines. Try `--sens 2` or another `--device`. |
+| You can't hear it | The voice window must be open. Try the [test without the game](#voice-talk-to-it-and-hear-it-talk-back). |
+| It can't hear you | Go through [Set up your microphone](#4-set-up-your-microphone). Look for `YOU:` lines in the voice window. |
+| `No microphone yet` in the voice window | Run `python gm.py setup`, then open the voice window again. |
 | It hears the game | Wear headphones, or raise `--sens`. |
 | Garbled screen or `BAD CHECKSUM` | Use `restore("name")` with your last good save state. Don't save inside the game first. |
 | Costume doesn't show | Walk through a door. |
